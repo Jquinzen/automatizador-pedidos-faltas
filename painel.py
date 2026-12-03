@@ -2,6 +2,7 @@
 from flask import Flask, render_template, request
 from processador import processar_pedidos
 from integracao_planilha import enviar_para_planilha
+from historico import salvar_historico, carregar_historico
 
 app = Flask(__name__)
 
@@ -13,6 +14,8 @@ def inicio():
     erro = None
     mensagem = None
     texto = ""
+
+    historico = carregar_historico()
 
     if request.method == "POST":
 
@@ -36,6 +39,8 @@ def inicio():
 
                     if sucesso:
                         mensagem = mensagem_planilha
+                        salvar_historico(resultado)
+                        historico = carregar_historico()
                     else:
                         erro = mensagem_planilha
 
@@ -47,7 +52,8 @@ def inicio():
         resultado=resultado,
         erro=erro,
         mensagem=mensagem,
-        texto=texto
+        texto=texto,
+        historico=historico
     )
 
 

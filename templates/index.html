@@ -195,6 +195,41 @@
 
         {% endif %}
 
+<section class="painel">
+    <h2>Histórico de processamentos</h2>
+
+    {% if historico %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Clientes</th>
+                <th>Produtos</th>
+                <th>Caixas</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for registro in historico|reverse %}
+            <tr>
+                <td>{{ registro.data }}</td>
+                <td>{{ registro.total_clientes }}</td>
+                <td>{{ registro.total_produtos }}</td>
+                <td>{{ registro.total_caixas }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+
+    <p class="descricao">Nenhum processamento registrado.</p>
+
+    {% endif %}
+</section>
+
+
     </main>
 
     <footer>
