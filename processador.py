@@ -29,7 +29,15 @@ def processar_pedidos(texto):
 
         if not linha:
             continue
+            
+            # Ignora cabeçalhos das listas
+        if linha.lower().startswith("faltas"):
+            continue
 
+        if re.match(r"^pedidos?\s+\d", linha, re.IGNORECASE):
+            continue
+
+            
         # Identifica uma linha de produto
         produto = re.match(
             r"^(\d+)\s*cx\s+(\d+)\s+(.+)$",

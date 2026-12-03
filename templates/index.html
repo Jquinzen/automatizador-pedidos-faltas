@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Automatizador de Pedidos e Faltas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="cabecalho">
+            <div>
+                <h1>Automatizador de Pedidos</h1>
+                <p>Organização automática de pedidos e faltas</p>
+            </div>
+
+            <span class="status">Sistema ativo</span>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="painel">
+            <h2>Nova lista de pedidos</h2>
+
+            <p class="descricao">
+                Cole abaixo os pedidos que deseja organizar.
+            </p>
+
+            <form method="POST">
+
+                <textarea
+                    name="pedidos"
+                    placeholder="Cole seus pedidos aqui..."
+                    required
+                >{{ texto }}</textarea>
+
+                <button type="submit">
+                    Processar pedidos
+                </button>
+
+            </form>
+
+            {% if erro %}
+                <div class="mensagem-erro">
+                    {{ erro }}
+                </div>
+            {% endif %}
+
+        </section>
+
+
+        {% if resultado %}
+
+        <section class="resultados">
+
+            <h2>Resultado do processamento</h2>
+
+            <div class="resumo">
+
+                <div class="cartao">
+                    <h3>{{ resultado.total_clientes }}</h3>
+                    <p>Clientes</p>
+                </div>
+
+                <div class="cartao">
+                    <h3>{{ resultado.total_produtos }}</h3>
+                    <p>Produtos</p>
+                </div>
+
+                <div class="cartao">
+                    <h3>{{ resultado.total_caixas }}</h3>
+                    <p>Total de caixas</p>
+                </div>
+
+            </div>
+
+
+            <div class="painel">
+                <h2>Produtos agrupados</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Produto</th>
+                            <th>Quantidade</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for produto in resultado.produtos_agrupados %}
+
+                        <tr>
+                            <td>{{ produto.codigo }}</td>
+                            <td>{{ produto.descricao }}</td>
+                            <td>{{ produto.quantidade }} CX</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="painel">
+                <h2>Pedidos por cliente</h2>
+
+                {% for cliente in resultado.clientes %}
+
+                <div class="cliente">
+
+                    <h3>
+                        {{ cliente.codigo }} - {{ cliente.nome }}
+                    </h3>
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Produto</th>
+                                <th>Quantidade</th>
+                                <th>Preço</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for produto in cliente.produtos %}
+
+                            <tr>
+                                <td>{{ produto.codigo }}</td>
+                                <td>{{ produto.descricao }}</td>
+                                <td>{{ produto.quantidade }} CX</td>
+
+                                <td>
+                                    {% if produto.preco is not none %}
+                                        R$ {{ "%.2f"|format(produto.preco) }}
+                                    {% else %}
+                                        Não informado
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            {% if resultado.linhas_nao_identificadas %}
+
+            <div class="painel">
+                <h2>Linhas não identificadas</h2>
+
+                <p class="descricao">
+                    Confira estas informações, pois o sistema não conseguiu interpretá-las.
+                </p>
+
+                {% for linha in resultado.linhas_nao_identificadas %}
+
+                    <p class="linha-erro">{{ linha }}</p>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>Automatizador de Pedidos e Faltas</p>
+    </footer>
+
+</body>
+</html>
