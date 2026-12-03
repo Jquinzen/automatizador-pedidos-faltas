@@ -46,11 +46,17 @@
 
             </form>
 
-            {% if erro %}
-                <div class="mensagem-erro">
-                    {{ erro }}
+               {% if mensagem %}
+                <div class="mensagem-sucesso">
+                  {{ mensagem }}
                 </div>
-            {% endif %}
+                {% endif %}
+
+               {% if erro %}
+                <div class="mensagem-erro">
+                  {{ erro }}
+                </div>
+                {% endif %}
 
         </section>
 
