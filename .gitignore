@@ -1,7 +1,16 @@
 __pycache__/
-*.pyc
-.env
+*.py[cod]
+
+# Ambiente virtual
 venv/
 .venv/
+
+# Configurações e credenciais
+.env
 credenciais.json
+
+# Dados locais
 historico.json
+fila_pedidos.json
+*.tmp
+.pytest_cache/

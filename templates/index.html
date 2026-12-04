@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -18,8 +19,6 @@
                 <h1>Automatizador de Pedidos</h1>
                 <p>Organização automática de pedidos e faltas</p>
             </div>
-
-            <span class="status">Sistema ativo</span>
         </div>
     </header>
 
@@ -40,23 +39,27 @@
                     required
                 >{{ texto }}</textarea>
 
-                <button type="submit">
+                <button type="submit" name="acao" value="processar">
                     Processar pedidos
+                </button>
+
+                <button type="submit" name="acao" value="enfileirar">
+                    Adicionar à fila automática
                 </button>
 
             </form>
 
-               {% if mensagem %}
+            {% if mensagem %}
                 <div class="mensagem-sucesso">
-                  {{ mensagem }}
+                    {{ mensagem }}
                 </div>
-                {% endif %}
+            {% endif %}
 
-               {% if erro %}
+            {% if erro %}
                 <div class="mensagem-erro">
-                  {{ erro }}
+                    {{ erro }}
                 </div>
-                {% endif %}
+            {% endif %}
 
         </section>
 
@@ -91,7 +94,6 @@
                 <h2>Produtos agrupados</h2>
 
                 <table>
-
                     <thead>
                         <tr>
                             <th>Código</th>
@@ -101,19 +103,14 @@
                     </thead>
 
                     <tbody>
-
                         {% for produto in resultado.produtos_agrupados %}
-
                         <tr>
                             <td>{{ produto.codigo }}</td>
                             <td>{{ produto.descricao }}</td>
                             <td>{{ produto.quantidade }} CX</td>
                         </tr>
-
                         {% endfor %}
-
                     </tbody>
-
                 </table>
 
             </div>
@@ -131,7 +128,6 @@
                     </h3>
 
                     <table>
-
                         <thead>
                             <tr>
                                 <th>Código</th>
@@ -142,9 +138,7 @@
                         </thead>
 
                         <tbody>
-
                             {% for produto in cliente.produtos %}
-
                             <tr>
                                 <td>{{ produto.codigo }}</td>
                                 <td>{{ produto.descricao }}</td>
@@ -158,11 +152,8 @@
                                     {% endif %}
                                 </td>
                             </tr>
-
                             {% endfor %}
-
                         </tbody>
-
                     </table>
 
                 </div>
@@ -182,9 +173,7 @@
                 </p>
 
                 {% for linha in resultado.linhas_nao_identificadas %}
-
                     <p class="linha-erro">{{ linha }}</p>
-
                 {% endfor %}
 
             </div>
@@ -195,40 +184,42 @@
 
         {% endif %}
 
-<section class="painel">
-    <h2>Histórico de processamentos</h2>
 
-    {% if historico %}
+        <section class="painel">
+            <h2>Histórico de processamentos</h2>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Data</th>
-                <th>Clientes</th>
-                <th>Produtos</th>
-                <th>Caixas</th>
-            </tr>
-        </thead>
+            {% if historico %}
 
-        <tbody>
-            {% for registro in historico|reverse %}
-            <tr>
-                <td>{{ registro.data }}</td>
-                <td>{{ registro.total_clientes }}</td>
-                <td>{{ registro.total_produtos }}</td>
-                <td>{{ registro.total_caixas }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Clientes</th>
+                        <th>Produtos</th>
+                        <th>Caixas</th>
+                    </tr>
+                </thead>
 
-    {% else %}
+                <tbody>
+                    {% for registro in historico|reverse %}
+                    <tr>
+                        <td>{{ registro.data }}</td>
+                        <td>{{ registro.total_clientes }}</td>
+                        <td>{{ registro.total_produtos }}</td>
+                        <td>{{ registro.total_caixas }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
 
-    <p class="descricao">Nenhum processamento registrado.</p>
+            {% else %}
 
-    {% endif %}
-</section>
+            <p class="descricao">
+                Nenhum processamento registrado.
+            </p>
 
+            {% endif %}
+        </section>
 
     </main>
 
